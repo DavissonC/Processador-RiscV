@@ -7,7 +7,7 @@ module dmem(
     output reg [31:0] rd
 );
 
-    reg [31:0] RAM [0:255];
+    reg [31:0] RAM [0:2047];
 
     integer i;
 
@@ -17,7 +17,7 @@ module dmem(
 
     // Inicializa a memoria com zero
     initial begin
-        for (i = 0; i < 256; i = i + 1)
+        for (i = 0; i < 2048; i = i + 1)
             RAM[i] = 32'b0;
     end
 
@@ -27,26 +27,26 @@ module dmem(
             case(funct3)
                 3'b000: begin // sb
                     case(a[1:0])
-                        2'b00: RAM[a[9:2]][7:0]   <= wd[7:0];
-                        2'b01: RAM[a[9:2]][15:8]  <= wd[7:0];
-                        2'b10: RAM[a[9:2]][23:16] <= wd[7:0];
-                        2'b11: RAM[a[9:2]][31:24] <= wd[7:0];
+                        2'b00: RAM[a[12:2]][7:0]   <= wd[7:0];
+                        2'b01: RAM[a[12:2]][15:8]  <= wd[7:0];
+                        2'b10: RAM[a[12:2]][23:16] <= wd[7:0];
+                        2'b11: RAM[a[12:2]][31:24] <= wd[7:0];
                     endcase
                 end
                 3'b001: begin // sh
                     if (a[1])
-                        RAM[a[9:2]][31:16] <= wd[15:0];
+                        RAM[a[12:2]][31:16] <= wd[15:0];
                     else
-                        RAM[a[9:2]][15:0]  <= wd[15:0];
+                        RAM[a[12:2]][15:0]  <= wd[15:0];
                 end
                 default: // sw
-                    RAM[a[9:2]] <= wd;
+                    RAM[a[12:2]] <= wd;
             endcase
         end
     end
 
     // Leitura combinacional (lb, lh, lw, lbu, lhu)
-    assign word = RAM[a[9:2]];
+    assign word = RAM[a[12:2]];
 
     always @(*) begin
         case(a[1:0])

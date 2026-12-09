@@ -14,11 +14,11 @@ module testbench_prof;
     wire Ecall;
     wire Ebreak;
 
-    reg [31:0] ROM [0:255];
+    reg [31:0] ROM [0:2047];
     integer i, ciclos, passou = 0, falhou = 0;
 
     always #5 clk = ~clk;
-    assign Instr = ROM[PC[9:2]];
+    assign Instr = ROM[PC[12:2]];
 
     riscvsingle cpu(
         .clk(clk), .reset(reset), .PC(PC), .Instr(Instr),
@@ -34,7 +34,7 @@ module testbench_prof;
 
     task init_cpu;
         begin
-            for (i = 0; i < 256; i = i + 1) begin
+            for (i = 0; i < 2048; i = i + 1) begin
                 ROM[i] = 32'h00000000;
                 dm.RAM[i] = 32'h00000000;
             end

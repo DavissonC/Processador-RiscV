@@ -14,7 +14,7 @@ module testbench_recursivo;
     wire Ecall;
     wire Ebreak;
 
-    reg [31:0] ROM [0:255];
+    reg [31:0] ROM [0:2047];
 
     integer i;
     integer ciclos = 0;
@@ -23,7 +23,7 @@ module testbench_recursivo;
 
     always #5 clk = ~clk;
 
-    assign Instr = ROM[PC[9:2]];
+    assign Instr = ROM[PC[12:2]];
 
     riscvsingle cpu(
         .clk(clk),
@@ -64,7 +64,7 @@ module testbench_recursivo;
     endtask
 
     initial begin
-        for (i = 0; i < 256; i = i + 1)
+        for (i = 0; i < 2048; i = i + 1)
             ROM[i] = 32'h00000013; // NOP
 
         // Vetor inicial na RAM[0..5] para Bubble Sort: [30, 10, 50, 20, 40, 5]

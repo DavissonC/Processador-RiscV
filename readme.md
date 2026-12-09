@@ -54,7 +54,7 @@ O processador implementa as **40 instruções da base RV32I**:
 - `src/datapath/` — Caminho de dados (`datapath.v`, `alu.v`, `regfile.v`, `extend.v`)
 - `src/components/` — Componentes básicos (`adder.v`, `flopr.v`, `mux2.v`, `mux3.v`)
 - `src/memory/` — Memória de instruções (`imem.v`) e de dados (`dmem.v`)
-- `program/` — Código Assembly (`hanoi.asm`) e código de máquina (`programa.hex`)
+- `program/` — Código Assembly (`hanoi.asm`), código de máquina (`programa.hex`) e programas `.hex` de referência (`exemplo.hex`, `ebreak.hex`, `autoteste.hex`, `fibonacci.hex`)
 - `testbench/` — Suíte de testbenches unitários, de borda e de integração
 - `build/` — Binários gerados durante a compilação
 - `Makefile` — Automação de compilação e execução dos testes
@@ -78,7 +78,7 @@ make auto     # Testes automatizados de instruções (36 testes)
 make reset    # Testes de comportamento de reset (17 testes)
 make bordas   # Testes de casos de borda e little-endian (17 testes)
 make alu      # Fuzzing da ULA (10.000 vetores aleatórios)
-make recursivo# Funções recursivas (soma, Fibonacci) + Bubble Sort
+make recursivo # Funções recursivas (soma, Fibonacci) + Bubble Sort
 make prof     # Validação com arquivos .hex/.esperado
 make hanoi N=15 # Torre de Hanói automatizada (ex.: 1, 2, 3, 5, 10 ou 15 discos)
 make sim      # Execução interativa da Torre de Hanói (entrada via teclado)
@@ -114,6 +114,6 @@ iverilog -g2012 -s testbench_hanoi "-Ptestbench_hanoi.N_DISCOS=15" -o build/test
 | `testbench_alu_random.v` | Teste de *fuzzing* unitário da ULA com **1.000 vetores aleatórios por operação** (10.000 verificações no total) comparados a um modelo comportamental de referência. |
 | `testbench_recursivo.v` | Executa funções recursivas (`soma(10)` e `fib(7)`) com uso intensivo de pilha, além do algoritmo **Bubble Sort** diretamente na memória de dados. |
 | `testbench_hanoi.v` | Valida a execução completa do algoritmo recursivo **Torre de Hanói** (`program/programa.hex`), conferindo a quantidade e a sequência exata dos movimentos para `1`, `2`, `3`, `5`, `10` e `15` discos (até `32.767` movimentos). |
-| `testbench_prof.v` | Valida a execução dos programas `.hex` de referência (`exemplo`, `ebreak`, `autoteste` com as 40 instruções e `fibonacci(15)`), comparando registradores e PC final com os arquivos `.esperado`. |
+| `testbench_prof.v` | Valida a execução dos programas `.hex` de referência (`exemplo.hex`, `ebreak.hex`, `autoteste.hex` com as 40 instruções e `fibonacci.hex`), comparando registradores e PC final com os arquivos `.esperado` — **4 testes**. |
 | `testbench_system.v` | Testbench interativo do sistema completo para executar a Torre de Hanói digitando o número de discos no terminal. |
 | `testbench_ecall.v` | Testbench dedicado à verificação da detecção e atendimento das chamadas `ecall`. |

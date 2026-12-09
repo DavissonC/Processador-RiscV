@@ -13,7 +13,7 @@ module testbench_automatizado;
     wire [31:0] ReadData;
     wire Ecall;
 
-    reg [31:0] ROM [0:255];
+    reg [31:0] ROM [0:2047];
 
     integer i;
     integer passou;
@@ -22,7 +22,7 @@ module testbench_automatizado;
     always #5 clk = ~clk;
 
     // Busca de instrucoes independente do arquivo programa.hex.
-    assign Instr = ROM[PC[9:2]];
+    assign Instr = ROM[PC[12:2]];
 
     riscvsingle cpu(
         .clk(clk),
@@ -91,7 +91,7 @@ module testbench_automatizado;
         falhou = 0;
 
         // NOP em toda a ROM; o programa de teste e carregado abaixo.
-        for (i = 0; i < 256; i = i + 1)
+        for (i = 0; i < 2048; i = i + 1)
             ROM[i] = 32'h00000013;
 
         // x1=10; x2=20
