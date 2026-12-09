@@ -78,7 +78,7 @@ make auto     # Testes automatizados de instruções (36 testes)
 make reset    # Testes de comportamento de reset (17 testes)
 make bordas   # Testes de casos de borda e little-endian (17 testes)
 make alu      # Fuzzing da ULA (10.000 vetores aleatórios)
-make recursivo# Funções recursivas (soma, Fibonacci) + Bubble Sort
+make recursivo # Funções recursivas (soma, Fibonacci) + Bubble Sort
 make prof     # Validação com arquivos .hex/.esperado
 make hanoi N=15 # Torre de Hanói automatizada (ex.: 1, 2, 3, 5, 10 ou 15 discos)
 make sim      # Execução interativa da Torre de Hanói (entrada via teclado)
