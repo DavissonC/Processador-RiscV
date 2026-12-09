@@ -114,5 +114,6 @@ iverilog -g2012 -s testbench_hanoi "-Ptestbench_hanoi.N_DISCOS=15" -o build/test
 | `testbench_alu_random.v` | Teste de *fuzzing* unitário da ULA com **1.000 vetores aleatórios por operação** (10.000 verificações no total) comparados a um modelo comportamental de referência. |
 | `testbench_recursivo.v` | Executa funções recursivas (`soma(10)` e `fib(7)`) com uso intensivo de pilha, além do algoritmo **Bubble Sort** diretamente na memória de dados. |
 | `testbench_hanoi.v` | Valida a execução completa do algoritmo recursivo **Torre de Hanói** (`program/programa.hex`), conferindo a quantidade e a sequência exata dos movimentos para `1`, `2`, `3`, `5`, `10` e `15` discos (até `32.767` movimentos). |
+| `testbench_prof.v` | Valida a execução dos programas `.hex` de referência (`exemplo.hex`, `ebreak.hex`, `autoteste.hex` com as 40 instruções e `fibonacci.hex`) |
 | `testbench_system.v` | Testbench interativo do sistema completo para executar a Torre de Hanói digitando o número de discos no terminal. |
 | `testbench_ecall.v` | Testbench dedicado à verificação da detecção e atendimento das chamadas `ecall`. |
